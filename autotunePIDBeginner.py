@@ -32,8 +32,13 @@ def autotune(n_rounds=6, n_candidates=60, seed=0):
 
 
 if __name__ == "__main__":
-    print(f"Start cost: {cost([0.4, 1.0, 0.0]):.3f}")
+    baseline = (0.4, 1.0, 0.0)
+    print(f"Start cost: {cost(baseline):.3f}")
     kp, ki, kd = autotune()
-    t, y, u = run(kp, ki, kd, setpoint=SETPOINT)
-    os_, ts, sse = step_metrics(t, y, SETPOINT)
-    print(f"\nTuned: Overshoot {os_:.1f}%  Settling {ts:.2f} s  SSE {sse:.4f} V")
+
+    print()
+    for label, gains in [("Hand-tuned", baseline), ("Auto-tuned", (kp, ki, kd))]:
+        t, y, u = run(*gains, setpoint=SETPOINT)
+        os_, ts, sse = step_metrics(t, y, SETPOINT)
+        print(f"{label}: Kp={gains[0]:.3f} Ki={gains[1]:.3f} Kd={gains[2]:.4f} | "
+              f"Overshoot {os_:.1f}%  Settling {ts:.2f} s  SSE {sse:.4f} V")

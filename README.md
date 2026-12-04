@@ -16,7 +16,7 @@ Run it
 Results (simulation)
 | Gains | Overshoot | Settling time |
 | Hand-tuned (Kp 0.4, Ki 1.0, Kd 0) | 10.4% | 2.29 s |
-| Auto-tuned | 0.0% | 0.73 s |
+| Auto-tuned (Kp 3.907 Ki 23.351 Kd 0.0039) | 0.0% | 0.73 s |
 
 Goals and To-Do List:
 [x] Simulation and step-response metrics
