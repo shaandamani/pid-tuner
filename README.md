@@ -5,6 +5,8 @@ Features:
 - First order RC low pass filter plant model
 - Step-response metrics: overshoot, rise time, settling time, steady-state error
 - Automatic gain tuning (random search on a cost function)
+- Unit Test Pytests
+- Streamlit simulation app
 
 Run it
     pip install -r requirements.txt
@@ -14,12 +16,12 @@ Run it
 Results (simulation)
 | Gains | Overshoot | Settling time |
 | Hand-tuned (Kp 0.4, Ki 1.0, Kd 0) | 10.4% | 2.29 s |
-|Auto-tuned | 0.0% | 0.73 s |
+| Auto-tuned | 0.0% | 0.73 s |
 
 Goals and To-Do List:
 [x] Simulation and step-response metrics
 [x] Automatic Tuning
 [x] Rise Time
 [x] Unit tests (pytest)
-[ ] Streamlit web app
+[x] Streamlit web app
 [ ] Arduino PID + PySerial hardware validation
