@@ -19,6 +19,7 @@ Results (simulation)
 Goals and To-Do List:
 [x] Simulation and step-response metrics
 [x] Automatic Tuning
+[x] Rise Time
 [ ] Unit tests (pytest)
 [ ] Streamlit web app
 [ ] Arduino PID + PySerial hardware validation
