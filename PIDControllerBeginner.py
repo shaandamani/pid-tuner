@@ -58,12 +58,20 @@ def run(kp, ki, kd, setpoint=2.5, duration=8.0, dt=0.01):
         y[i] = measurement
     return t, y, u
 
+def rise_time(t, y, setpoint):
+    above_10 = np.where(y >= 0.1 * setpoint)[0]
+    above_90 = np.where(y >= 0.9 * setpoint)[0]
+    if len(above_10) == 0 or len(above_90) == 0:
+        return float("nan")
+    return t[above_90[0]] - t[above_10[0]]
+
 
 if __name__ == "__main__":
     setpoint = 2.5
     t, y, u = run(kp=0.4, ki=1.0, kd=0.0, setpoint=setpoint)
     os_, ts, sse = step_metrics(t, y, setpoint)
-    print(f"Overshoot: {os_:.1f}%  Settling time: {ts:.2f} s  Steady-state error: {sse:.3f} V")
+    rt = rise_time(t, y, setpoint)
+    print(f"Overshoot: {os_:.1f}%  Rise time: {rt:.2f} s  Settling time: {ts:.2f} s  Steady-state error: {sse:.3f} V")
 
     plt.plot(t, y, label="Measured (V)")
     plt.axhline(setpoint, color="r", linestyle="--", label="Setpoint")
