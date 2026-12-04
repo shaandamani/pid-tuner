@@ -68,9 +68,12 @@ def rise_time(t, y, setpoint):
 
 if __name__ == "__main__":
     setpoint = 2.5
-    t, y, u = run(kp=0.4, ki=1.0, kd=0.0, setpoint=setpoint)
+    kp, ki, kd = 0.4, 1.0, 0.0
+    t, y, u = run(kp, ki, kd, setpoint=setpoint)
     os_, ts, sse = step_metrics(t, y, setpoint)
     rt = rise_time(t, y, setpoint)
+
+    print (f"PID Gains: Kp={kp}, Ki={ki}, Kd={kd}")
     print(f"Overshoot: {os_:.1f}%  Rise time: {rt:.2f} s  Settling time: {ts:.2f} s  Steady-state error: {sse:.3f} V")
 
     plt.plot(t, y, label="Measured (V)")
