@@ -3,7 +3,7 @@ Simulation of a closed-loop PID controller driving an RC-filter plant, with auto
 Features:
 - PID controller with anti-windup
 - First order RC low pass filter plant model
-- Step-response metrics: overshoot, settling time, steady-state error
+- Step-response metrics: overshoot, rise time, settling time, steady-state error
 - Automatic gain tuning (random search on a cost function)
 
 Run it
@@ -20,6 +20,6 @@ Goals and To-Do List:
 [x] Simulation and step-response metrics
 [x] Automatic Tuning
 [x] Rise Time
-[ ] Unit tests (pytest)
+[x] Unit tests (pytest)
 [ ] Streamlit web app
 [ ] Arduino PID + PySerial hardware validation
