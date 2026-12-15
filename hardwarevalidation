@@ -1,0 +1,78 @@
+import time
+import numpy as np
+import matplotlib.pyplot as plt
+import serial
+
+from PIDControllerBeginner import run, step_metrics, rise_time, tau
+
+PORT = "/dev/cu.usbmodem21401"
+BAUD = 115200
+SETPOINT = 2.5
+DURATION = 8.0
+DT = 0.01
+
+
+def run_hardware_step(ser, kp, ki, kd, setpoint=SETPOINT, duration=DURATION):
+    ser.reset_input_buffer()
+    ser.write(f"GAINS {kp:.6f} {ki:.6f} {kd:.6f}\n".encode("utf-8"))
+    time.sleep(0.05)
+    ser.write(f"STEP {setpoint:.3f} {duration:.2f}\n".encode("utf-8"))
+
+    t_list, u_list, y_list = [], [], []
+    while True:
+        raw = ser.readline()
+        if not raw:
+            continue
+        line = raw.decode("utf-8", errors="ignore").strip()
+        if not line or line.startswith("OK "):
+            continue
+        if line == "DONE":
+            break
+
+        parts = line.split(",")
+        if len(parts) == 3:
+            try:
+                t_val, u_val, y_val = float(parts[0]), float(parts[1]), float(parts[2])
+                t_list.append(t_val)
+                u_list.append(u_val)
+                y_list.append(y_val)
+            except ValueError:
+                continue
+
+    return np.array(t_list), np.array(u_list), np.array(y_list)
+
+
+def main():
+    kp, ki, kd = 0.4, 1.0, 0.0
+
+    with serial.Serial(PORT, BAUD, timeout=2.0) as ser:
+        time.sleep(2.0)  
+        t_hw, u_hw, y_hw = run_hardware_step(ser, kp, ki, kd, SETPOINT, DURATION)
+
+    os_hw, ts_hw, sse_hw = step_metrics(t_hw, y_hw, SETPOINT)
+    rt_hw = rise_time(t_hw, y_hw, SETPOINT)
+
+    t_sim, y_sim, u_sim = run(
+        kp, ki, kd, setpoint=SETPOINT, duration=DURATION, dt=DT, tau=tau
+    )
+    os_sim, ts_sim, sse_sim = step_metrics(t_sim, y_sim, SETPOINT)
+    rt_sim = rise_time(t_sim, y_sim, SETPOINT)
+
+    print(f"Hardware -> OS: {os_hw:.1f}%, RT: {rt_hw:.2f} s, Ts: {ts_hw:.2f} s, SSE: {sse_hw:.4f} V")
+    print(f"Sim (tau={tau}) -> OS: {os_sim:.1f}%, RT: {rt_sim:.2f} s, Ts: {ts_sim:.2f} s, SSE: {sse_sim:.4f} V")
+
+    plt.figure(figsize=(8, 4.5))
+    plt.plot(t_sim, y_sim, label=f"Simulation (tau={tau} s)", linestyle="--")
+    plt.plot(t_hw, y_hw, label="Arduino Mega + RC Hardware")
+    plt.axhline(SETPOINT, color="r", linestyle=":", label="Setpoint")
+    plt.xlabel("Time (s)")
+    plt.ylabel("Capacitor Voltage (V)")
+    plt.title(f"Step Comparison (Kp={kp}, Ki={ki}, Kd={kd})")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.show()
+
+
+if __name__ == "__main__":
+    main()

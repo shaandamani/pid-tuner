@@ -23,6 +23,20 @@ Results (simulation, tau = 1.023 s (experimental value))
 | Hand-tuned (Kp 0.4, Ki 1.0, Kd 0) | 10.4% | 0.61 s | 2.32 s | 0.0000 V |
 | Auto-tuned (Kp 3.745 Ki 21.226 Kd 0.0025) | 0.0% | 0.56 s | 0.75 s | 0.0000 V |
 
+#### Hand-Tuned Simulation vs Arduino Mega Hardware step response (tau = 1.023)
+![Hand-tuned simulation vs Arduino mega hardware step response (tau = 1.023)](HandTunedGraphPIDComp.png)
+
+Hardware -> OS: 5.6%, RT: 0.69 s, Ts: 2.24 s, SSE: 0.0001 V
+Sim (tau=1.023) -> OS: 10.4%, RT: 0.61 s, Ts: 2.32 s, SSE: 0.0000 V
+
+#### Auto-Tuned Simulation vs Arduino Mega Hardware step response (tau = 1.023)
+![Auto-tuned simulation vs Arduino mega hardware step response (tau = 1.023)](AutoTunedGraphPIDComp.png)
+
+Hardware -> OS: 0.1%, RT: 0.43 s, Ts: 0.59 s, SSE: 0.0001 V
+Sim (tau=1.023) -> OS: 0.0%, RT: 0.56 s, Ts: 0.75 s, SSE: 0.0000 V
+
+
+
 Goals and To-Do List:
 [x] Simulation and step-response metrics
 [x] Automatic Tuning
@@ -30,4 +44,4 @@ Goals and To-Do List:
 [x] Unit tests (pytest)
 [x] Streamlit web app
 [x] Arduino PID 
-[] PySerial hardware validation
+[x] PySerial hardware validation
