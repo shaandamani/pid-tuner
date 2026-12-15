@@ -1,5 +1,5 @@
 import numpy as np
-from PIDControllerBeginner import run, step_metrics
+from PIDControllerBeginner import run, step_metrics, rise_time
 
 SETPOINT = 2.5
 
@@ -12,7 +12,7 @@ def cost(gains):
     error = np.abs(SETPOINT - y)
     itae = np.sum(t * error) * 0.01                 
     overshoot, settling, sse = step_metrics(t, y, SETPOINT)
-    return itae + 0.5 * overshoot                   
+    return itae + 0.5 * overshoot                  
 
 def autotune(n_rounds=6, n_candidates=60, seed=0):
     rng = np.random.default_rng(seed)
@@ -40,5 +40,6 @@ if __name__ == "__main__":
     for label, gains in [("Hand-tuned", baseline), ("Auto-tuned", (kp, ki, kd))]:
         t, y, u = run(*gains, setpoint=SETPOINT)
         os_, ts, sse = step_metrics(t, y, SETPOINT)
+        rt = rise_time(t, y, SETPOINT)
         print(f"{label}: Kp={gains[0]:.3f} Ki={gains[1]:.3f} Kd={gains[2]:.4f} | "
-              f"Overshoot {os_:.1f}%  Settling {ts:.2f} s  SSE {sse:.4f} V")
+              f"Overshoot {os_:.1f}%  Rise {rt:.2f} s  Settling {ts:.2f} s  SSE {sse:.4f} V")

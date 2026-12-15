@@ -1,8 +1,10 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
+tau = 1.023
+
 class FirstOrderPlant:
-    def __init__(self, tau=1.0, gain=5.0, dt=0.01):
+    def __init__(self, tau, gain=5.0, dt=0.01):
         self.alpha = np.exp(-dt / tau)
         self.gain = gain
         self.y = 0.0
@@ -45,8 +47,8 @@ def step_metrics(t, y, setpoint, band=0.02):
     return overshoot, settling, steady_state_error
 
 
-def run(kp, ki, kd, setpoint=2.5, duration=8.0, dt=0.01):
-    plant = FirstOrderPlant(tau=1.0, gain=5.0, dt=dt)
+def run(kp, ki, kd, setpoint=2.5, duration=8.0, dt=0.01, tau=tau):
+    plant = FirstOrderPlant(tau=tau, gain=5.0, dt=dt)
     pid = PID(kp, ki, kd, dt=dt)
     t = np.arange(0, duration, dt)
     y = np.zeros_like(t)
@@ -69,7 +71,7 @@ def rise_time(t, y, setpoint):
 if __name__ == "__main__":
     setpoint = 2.5
     kp, ki, kd = 0.4, 1.0, 0.0
-    t, y, u = run(kp, ki, kd, setpoint=setpoint)
+    t, y, u = run(kp, ki, kd, setpoint=setpoint, tau=tau)
     os_, ts, sse = step_metrics(t, y, setpoint)
     rt = rise_time(t, y, setpoint)
 

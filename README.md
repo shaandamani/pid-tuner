@@ -13,10 +13,15 @@ Run it
     python PIDControllerBeginner.py
     python autotunePIDBeginner.py
 
-Results (simulation)
-| Gains | Overshoot | Settling time |
-| Hand-tuned (Kp 0.4, Ki 1.0, Kd 0) | 10.4% | 2.29 s |
-| Auto-tuned (Kp 3.907 Ki 23.351 Kd 0.0039) | 0.0% | 0.73 s |
+Results (simulation, tau = 1 s)
+| Gains | Overshoot | Rise time | Settling Time | SSE |
+| Hand-tuned (Kp 0.4, Ki 1.0, Kd 0) | 10.4% | 0.6 s | 2.29 s | 0.0000 V |
+| Auto-tuned (Kp 3.907 Ki 23.351 Kd 0.0039) | 0.0% | 0.54 s | 0.73 s| 0.0000V |
+
+Results (simulation, tau = 1.023 s (experimental value))
+| Gains | Overshoot | Rise time | Settling Time | SSE |
+| Hand-tuned (Kp 0.4, Ki 1.0, Kd 0) | 10.4% | 0.61 s | 2.32 s | 0.0000 V |
+| Auto-tuned (Kp 3.745 Ki 21.226 Kd 0.0025) | 0.0% | 0.56 s | 0.75 s | 0.0000 V |
 
 Goals and To-Do List:
 [x] Simulation and step-response metrics
@@ -24,4 +29,5 @@ Goals and To-Do List:
 [x] Rise Time
 [x] Unit tests (pytest)
 [x] Streamlit web app
-[ ] Arduino PID + PySerial hardware validation
+[x] Arduino PID 
+[] PySerial hardware validation
